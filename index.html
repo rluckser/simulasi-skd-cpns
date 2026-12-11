@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b34">
+  <meta name="description" content="Website latihan simulasi SKD CPNS dengan bank soal orisinal TWK, TIU, dan TKP, pembahasan, serta mode acak dan pilihan bank.">
+  <title>Ruang SKD — Simulasi Latihan CPNS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Ruang SKD, beranda"><span class="brand-mark">R</span><span>ruang<span class="brand-accent">skd</span></span></a>
+    <span class="top-note">Tempat latihan yang tenang dan terarah</span>
+  </header>
+
+  <main id="main" class="shell">
+    <section id="setup-screen" class="screen">
+      <div class="hero">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> LATIHAN SKD CPNS</div>
+        <h1>Latihan hari ini,<br><span>lebih siap esok hari.</span></h1>
+        <p class="hero-copy">Asah wawasan, nalar, dan pertimbanganmu lewat soal latihan orisinal yang dilengkapi kunci dan pembahasan. Prediksi latihan mengikuti kisi-kisi resmi yang tersedia, bukan jaminan soal yang akan keluar.</p>
+        <div class="subject-pills" aria-label="Kategori soal"><span class="pill twk">TWK</span><span class="pill tiu">TIU</span><span class="pill tkp">TKP</span></div>
+      </div>
+
+      <section class="official-card" aria-labelledby="official-title">
+        <div class="official-heading"><span class="official-icon" aria-hidden="true">✓</span><div><span class="step-label">RUJUKAN RESMI TERBARU</span><h2 id="official-title">Kisi-kisi SKD CPNS 2026</h2></div></div>
+        <p class="official-copy">Materi latihan mengacu pada <strong>KepmenPANRB No. 674 Tahun 2026</strong>. Ketentuan SKD yang tercantum: <strong>110 soal</strong> dalam <strong>100 menit</strong>, yaitu TWK 30, TIU 35, dan TKP 45 soal. Mode simulasi penuh di bawah mengikuti komposisi itu.</p>
+        <div class="official-topics"><div><b>TWK</b><span>Nasionalisme, integritas, bela negara, empat konsensus kebangsaan, Bahasa Indonesia.</span></div><div><b>TIU</b><span>Silogisme, induktif, analitis; berhitung, deret, perbandingan, soal cerita; figural.</span></div><div><b>TKP</b><span>Pelayanan publik, jejaring kerja, sosial budaya, adaptasi TIK, profesionalisme, anti-radikalisme.</span></div></div>
+        <a class="source-link" href="https://jdih.menpan.go.id/dokumen-hukum/keputusan-menteri-pendayagunaan-aparatur-negara-dan-reformasi-birokrasi-nomor-674-tahun-2026-tentang-2140" target="_blank" rel="noopener noreferrer">Buka dokumen di JDIH Kementerian PANRB <span aria-hidden="true">↗</span></a>
+        <a class="source-link" href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener noreferrer">Lihat naskah keputusan (PDF resmi) <span aria-hidden="true">↗</span></a>
+        <p class="official-note">Soal di situs ini orisinal dan hanya prediksi latihan berdasarkan cakupan materi. Bukan soal resmi atau bocoran; tidak ada klaim bahwa soal tertentu pasti keluar. Rujukan diverifikasi 11 Desember 2026.</p>
+      </section>
+
+      <div class="setup-card">
+        <div class="section-heading"><div><span class="step-label">MULAI DARI SINI</span><h2>Atur sesi latihan</h2></div><span class="setup-icon" aria-hidden="true">✳</span></div>
+        <fieldset class="mode-fieldset">
+          <legend class="field-label">Pilih model simulasi</legend>
+          <div class="mode-options">
+            <label class="mode-option selected" id="mode-random-card">
+              <input type="radio" name="mode" value="random" checked>
+              <span class="mode-icon" aria-hidden="true">⤨</span><span class="mode-title">Acak tiap sesi</span>
+              <span class="mode-desc">Soal diambil acak dari kategori yang kamu pilih. Urutan ikut berubah setiap sesi.</span>
+            </label>
+            <label class="mode-option" id="mode-bank-card">
+              <input type="radio" name="mode" value="bank">
+              <span class="mode-icon" aria-hidden="true">▤</span><span class="mode-title">Pilih bank soal</span>
+              <span class="mode-desc">Fokus berlatih dengan memilih satu bank tematik tertentu.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="random-options" class="config-block">
+          <span class="field-label">Kategori yang ingin dilatih</span>
+          <div class="category-options">
+            <label class="check-pill"><input type="checkbox" name="category" value="TWK" checked><span>TWK <small>Wawasan Kebangsaan</small></span></label>
+            <label class="check-pill"><input type="checkbox" name="category" value="TIU" checked><span>TIU <small>Intelegensia Umum</small></span></label>
+            <label class="check-pill"><input type="checkbox" name="category" value="TKP" checked><span>TKP <small>Karakteristik Pribadi</small></span></label>
+          </div>
+          <label class="select-label" for="random-count">Jumlah soal <span class="muted">(tersedia sesuai kategori terpilih)</span></label>
+          <select id="random-count" class="select-control"><option value="10">10 soal</option><option value="20" selected>20 soal</option></select>
+        </div>
+
+        <div id="bank-options" class="config-block" hidden>
+          <label class="select-label" for="bank-select">Pilih bank soal</label>
+          <select id="bank-select" class="select-control"></select>
+          <p id="bank-description" class="bank-description"></p>
+          <label class="select-label" for="bank-count">Jumlah soal</label>
+          <select id="bank-count" class="select-control"></select>
+        </div>
+
+        <div class="timer-row"><div><span class="timer-title">Batas waktu</span><span class="timer-subtitle">Bisa dilewati, waktu tidak memengaruhi kunci jawaban.</span></div><label class="timer-toggle"><input id="timer-enabled" type="checkbox" checked><span class="toggle-track"></span><span class="sr-only">Aktifkan timer</span></label></div>
+        <div id="duration-wrap" class="duration-wrap"><label class="sr-only" for="duration">Durasi latihan dalam menit</label><input id="duration" type="number" min="5" max="120" value="30"><span>menit</span></div>
+        <p id="setup-error" class="error-message" role="alert" hidden></p>
+        <button id="start-btn" class="button button-primary button-wide">Mulai simulasi <span aria-hidden="true">→</span></button>
+        <p class="disclaimer">Soal dibuat untuk latihan dan bukan soal resmi, bocoran, atau prediksi kelulusan. Skor di situs ini hanya indikator latihan, bukan hasil resmi seleksi.</p>
+      </div>
+
+      <section class="how-section" aria-labelledby="how-title"><div><span class="step-label">CARA KERJA</span><h2 id="how-title">Belajar dari setiap jawaban</h2></div><div class="how-grid"><article><span class="how-number">01</span><h3>Kerjakan</h3><p>Pilih satu jawaban dan tandai soal yang ingin kamu tinjau lagi.</p></article><article><span class="how-number">02</span><h3>Lihat hasil</h3><p>Periksa ringkasan berdasarkan kategori dan jawabanmu.</p></article><article><span class="how-number">03</span><h3>Pahami alasan</h3><p>Baca pembahasan untuk memahami konsep, bukan sekadar menghafal.</p></article></div></section>
+      <footer class="site-footer">Ruang SKD · Materi latihan orisinal · Belajar dengan jujur dan bertahap</footer>
+    </section>
+
+    <section id="quiz-screen" class="screen" hidden>
+      <div class="quiz-topline"><button id="quit-btn" class="text-button">← Keluar dari sesi</button><div class="quiz-meta"><span id="session-label" class="session-chip"></span><span id="timer-display" class="timer-display" aria-live="off"></span></div></div>
+      <div class="progress-line" role="progressbar" aria-label="Kemajuan pengerjaan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+      <div class="quiz-layout">
+        <aside class="question-rail"><div class="rail-heading"><span class="step-label">DAFTAR SOAL</span><span id="answered-count" class="answered-count"></span></div><div id="question-nav" class="question-nav" aria-label="Navigasi soal"></div><div class="rail-legend"><span><i class="legend-dot current"></i>Sedang dibuka</span><span><i class="legend-dot done"></i>Sudah dijawab</span></div></aside>
+        <article class="question-panel">
+          <div class="question-overline"><span id="question-category" class="pill"></span><span id="question-topic" class="topic-label"></span><button id="flag-btn" class="flag-button" aria-pressed="false">☆ Tandai</button></div>
+          <div class="question-heading"><span id="question-number" class="question-number"></span><h1 id="question-text"></h1></div>
+          <p class="answer-hint">Pilih satu jawaban.</p>
+          <div id="answer-options" class="answer-options" role="radiogroup" aria-label="Pilihan jawaban"></div>
+          <div class="question-controls"><button id="prev-btn" class="button button-secondary">← Sebelumnya</button><button id="next-btn" class="button button-primary">Berikutnya →</button></div>
+        </article>
+      </div>
+      <div class="submit-bar"><span id="remaining-note"></span><button id="finish-btn" class="button button-finish">Selesaikan simulasi</button></div>
+    </section>
+
+    <section id="result-screen" class="screen" hidden>
+      <div class="result-header"><button id="back-home-btn" class="text-button">← Kembali ke pengaturan</button><span class="eyebrow"><span class="eyebrow-dot"></span> SESI SELESAI</span><h1 id="result-title">Hasil latihanmu</h1><p id="result-subtitle" class="hero-copy"></p></div>
+      <div class="result-summary"><div class="score-card"><span class="score-label">SKOR LATIHAN</span><div><strong id="score-number"></strong><span id="score-total"></span></div><span id="score-percent" class="score-percent"></span></div><div class="result-stat"><span>Sudah dijawab</span><strong id="stat-answered"></strong></div><div class="result-stat"><span>Belum dijawab</span><strong id="stat-unanswered"></strong></div><div class="result-stat"><span>Ditandai untuk tinjauan</span><strong id="stat-flagged"></strong></div></div>
+      <section class="category-results"><h2>Ringkasan per kategori</h2><div id="category-breakdown" class="breakdown-grid"></div></section>
+      <section class="review-section"><div class="review-heading"><div><span class="step-label">TINJAUAN</span><h2>Jawaban dan pembahasan</h2></div><label class="filter-label" for="review-filter">Tampilkan<select id="review-filter" class="select-control"><option value="all">Semua soal</option><option value="incorrect">Skor belum maksimal</option><option value="flagged">Ditandai</option></select></label></div><div id="review-list" class="review-list"></div><p id="empty-review" class="empty-state" hidden>Tidak ada soal pada pilihan ini.</p></section>
+      <div class="result-actions"><button id="retry-btn" class="button button-primary">Mulai sesi baru <span aria-hidden="true">→</span></button></div>
+      <p class="disclaimer result-disclaimer">Penilaian ini hanya untuk membantu evaluasi belajar pribadi. Tidak mewakili sistem, bobot, ambang batas, atau hasil resmi seleksi CPNS.</p>
+      <footer class="site-footer">Ruang SKD · Terus berlatih dengan konsisten</footer>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
