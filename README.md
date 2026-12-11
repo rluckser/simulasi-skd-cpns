@@ -18,7 +18,7 @@ Komposisi mode simulasi penuh mengikuti 30/35/45 dan 100 menit. Mode latihan bia
 - **Model acak:** memilih soal dan urutannya secara acak dari kategori yang dipilih setiap sesi.
 - **Model bank pilihan:** memilih bank lengkap TWK/TIU/TKP atau bank tematik.
 - **Simulasi penuh:** 110 soal, komposisi sesuai ketentuan 2026, timer 100 menit.
-- **Filter kategori:** TWK, TIU, TKP. Bank berisi 125 soal latihan: 35 TWK, 40 TIU, dan 50 TKP.
+- **Filter kategori:** TWK, TIU, TKP. Bank berisi 200 soal latihan: 60 TWK, 65 TIU, dan 75 TKP.
 - **Evaluasi:** timer yang dapat dimatikan untuk sesi biasa, navigasi, penanda soal, skor latihan, ringkasan kategori, kunci, dan pembahasan.
 - **Skor TKP:** jawaban diberi nilai latihan 1–5, selaras dengan rentang bobot dalam ketentuan resmi.
 - **Responsif:** mendukung layar ponsel dan desktop.
