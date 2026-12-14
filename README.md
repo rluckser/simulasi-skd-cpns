@@ -1,6 +1,6 @@
 # Ruang SKD
 
-Website statis untuk latihan prediksi SKD CPNS dengan soal orisinal TWK, TIU, dan TKP. Dibuat tanpa framework, backend, proses build, atau dependensi eksternal. Cocok di-host melalui GitHub Pages.
+Website statis untuk latihan SKD CPNS dengan soal orisinal TWK, TIU, dan TKP. Dibuat tanpa framework, backend, proses build, atau dependensi eksternal. Cocok di-host melalui GitHub Pages.
 
 > **Catatan penting:** Prediksi latihan mengacu pada cakupan materi dalam ketentuan resmi yang tersedia, tetapi tidak menjamin soal tertentu akan keluar. Seluruh soal di bank ini ditulis khusus untuk latihan, bukan soal resmi atau bocoran. Skor adalah alat evaluasi belajar, bukan hasil atau prediksi kelulusan seleksi.
 
@@ -18,7 +18,7 @@ Komposisi mode simulasi penuh mengikuti 30/35/45 dan 100 menit. Mode latihan bia
 - **Model acak:** memilih soal dan urutannya secara acak dari kategori yang dipilih setiap sesi.
 - **Model bank pilihan:** memilih bank lengkap TWK/TIU/TKP atau bank tematik.
 - **Simulasi penuh:** 110 soal, komposisi sesuai ketentuan 2026, timer 100 menit.
-- **Filter kategori:** TWK, TIU, TKP. Bank berisi 200 soal latihan: 60 TWK, 65 TIU, dan 75 TKP.
+- **Filter kategori:** TWK, TIU, TKP. Bank berisi 260 soal latihan: 80 TWK, 85 TIU, dan 95 TKP. Termasuk 10 soal TIU figural dengan diagram SVG orisinal yang tampil pada soal dan pembahasan serta memiliki teks alternatif untuk aksesibilitas.
 - **Evaluasi:** timer yang dapat dimatikan untuk sesi biasa, navigasi, penanda soal, skor latihan, ringkasan kategori, kunci, dan pembahasan.
 - **Skor TKP:** jawaban diberi nilai latihan 1–5, selaras dengan rentang bobot dalam ketentuan resmi.
 - **Responsif:** mendukung layar ponsel dan desktop.
@@ -45,6 +45,7 @@ Lalu buka <http://localhost:8000>.
 - `index.html` — antarmuka dan susunan halaman.
 - `styles.css` — gaya responsif.
 - `questions.js` — bank soal orisinal, kunci, pembahasan, dan metadata bank.
+- `figures/` — diagram SVG orisinal untuk soal TIU figural.
 - `app.js` — mode, pemilihan acak, timer, navigasi, penilaian, dan hasil.
 
 ## Catatan pengembangan

@@ -40,7 +40,7 @@
     const cat=isAll?value.slice(4):allBanks.find(b=>b.id===value)?.category;
     const meta=isAll ? {
       TWK:{name:'Bank lengkap TWK',description:'Semua soal TWK mencakup nasionalisme, integritas, bela negara, konsensus kebangsaan, dan Bahasa Indonesia.'},
-      TIU:{name:'Bank lengkap TIU',description:'Semua soal TIU mencakup verbal, numerik, serta figural dan matriks berbasis teks.'},
+      TIU:{name:'Bank lengkap TIU',description:'Semua soal TIU mencakup verbal, numerik, serta figural dan matriks, termasuk 10 diagram SVG orisinal.'},
       TKP:{name:'Bank lengkap TKP',description:'Semua soal TKP mencakup enam aspek karakteristik pribadi sesuai kisi-kisi 2026.'}
     }[cat] : allBanks.find(b=>b.id===value);
     $('bank-description').textContent=`${meta?.description||''} ${pool.length} soal tersedia.`;
@@ -119,6 +119,9 @@
     $('question-category').textContent=q.category;$('question-category').className=`pill ${q.category.toLowerCase()}`;
     $('question-topic').textContent=q.topic;
     $('question-number').textContent=String(current+1).padStart(2,'0');$('question-text').textContent=q.text;
+    const figure=$('question-figure');
+    figure.hidden=!q.image;
+    figure.innerHTML=q.image?`<img src="${escapeHTML(q.image)}" alt="${escapeHTML(q.imageAlt||'Ilustrasi soal')}" loading="eager">` : ''; 
     $('flag-btn').setAttribute('aria-pressed',String(session.flags[current]));$('flag-btn').textContent=session.flags[current]?'★ Ditandai':'☆ Tandai';
     $('answer-options').innerHTML=q.options.map((o,i)=>`<button class="answer-option ${session.answers[current]===i?'selected':''}" role="radio" aria-checked="${session.answers[current]===i}" data-index="${i}"><span class="answer-letter">${String.fromCharCode(65+i)}</span><span>${escapeHTML(o.text)}</span></button>`).join('');
     $('answer-options').querySelectorAll('.answer-option').forEach(b=>b.addEventListener('click',()=>{session.answers[current]=Number(b.dataset.index);renderQuestion();}));
@@ -158,7 +161,7 @@
       const badge=q.category==='TKP'?(ans===null?'Belum dijawab':`Skor ${score}/5`):(ans===null?'Belum dijawab':(ans===q.answer?'Tepat':'Belum tepat'));
       const answers=q.options.map((o,j)=>{const correct=j===bestIndex;const chosen=j===ans;const states=[correct?'is-correct':'',chosen?'is-selected':''].filter(Boolean).join(' ');const result=q.category==='TKP'?` · skor ${o.score}/5`:'';return `<div class="review-answer ${states}"><b>${String.fromCharCode(65+j)}.</b> ${escapeHTML(o.text)}${result}${correct?' · '+(q.category==='TKP'?'respons terbaik':'kunci'):''}${chosen?' · pilihanmu':''}</div>`;}).join('');
       const scoreInfo=q.category==='TKP'&&ans!==null?` Pilihanmu bernilai ${score}/5; nilai tertinggi opsi ini ${best}/5.`:'';
-      return `<article class="review-card ${fullCredit?'correct':'incorrect'}"><div class="review-card-head"><span class="review-badge">${badge}</span><span class="pill ${q.category.toLowerCase()}">${q.category}</span><span class="topic-label">${escapeHTML(q.topic)}${session.flags[i]?' · ditandai':''}</span><span class="review-index">Soal ${i+1}</span></div><p class="review-question">${escapeHTML(q.text)}</p><div class="review-answers">${answers}</div><p class="explanation"><strong>Pembahasan.</strong> ${escapeHTML(q.explanation)}${escapeHTML(scoreInfo)}</p></article>`;
+      return `<article class="review-card ${fullCredit?'correct':'incorrect'}"><div class="review-card-head"><span class="review-badge">${badge}</span><span class="pill ${q.category.toLowerCase()}">${q.category}</span><span class="topic-label">${escapeHTML(q.topic)}${session.flags[i]?' · ditandai':''}</span><span class="review-index">Soal ${i+1}</span></div><p class="review-question">${escapeHTML(q.text)}</p>${q.image?`<figure class="review-figure"><img src="${escapeHTML(q.image)}" alt="${escapeHTML(q.imageAlt||'Ilustrasi soal')}" loading="lazy"></figure>`:''}<div class="review-answers">${answers}</div><p class="explanation"><strong>Pembahasan.</strong> ${escapeHTML(q.explanation)}${escapeHTML(scoreInfo)}</p></article>`;
     }).join('');
   }
   function returnToSetup(){clearInterval(timerId);session=null;setScreen('setup');refreshSetup();}
